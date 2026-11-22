@@ -42,13 +42,13 @@
 \author{Yitzchak Shmalo}
 \address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
 \email{yitzchak.shmalo@gmail.com}
-\date{11 October 2026}
+\date{22 November 2026}
 \subjclass[2020]{42C10, 60C05, 68Q17, 06E30}
 \keywords{Fourier entropy--influence conjecture, linear threshold function, regular Boolean function, antichain, product measure, Boolean formula}
 \usepackage{xurl}
 \begin{document}
 \begin{abstract}
-We prove the Fourier entropy--influence inequality for every linear threshold function, with a constant below $8.937$ and no restrictions on its weights or threshold. The argument applies to regular Boolean functions and gives logarithmic bounds for their Boolean combinations and for unions with bounded variable overlap. Character multiplication preserves the estimates and yields bounds by influence minus variance. Under arbitrary product measures, symmetric thresholds satisfy the strengthened inequality needed for read-once composition, uniformly in depth and fan-in. A joint description of each Fourier set refines the overlap estimate and recovers constant bounds for addressing. Exact selector identities extend the bound to orthogonal multiplexers with shared data. Rare activation preserves the optimal constant of unrestricted FEI. The proofs combine pivotal antichains, spectral reference measures, and product-measure composition.
+We prove the Fourier entropy--influence inequality for every linear threshold function, with a constant below $8.937$ and no restrictions on its weights or threshold. The argument applies to regular Boolean functions and gives logarithmic bounds for their Boolean combinations and for unions with bounded variable overlap. Character multiplication preserves the estimates and yields bounds by influence minus variance. Under arbitrary product measures, symmetric thresholds satisfy the strengthened inequality needed for read-once composition, uniformly in depth and fan-in, and every gate of fan-in at most three satisfies it with the sharp constant $2+4/\ln2$ of AND and OR. A joint description of each Fourier set refines the overlap estimate and recovers constant bounds for addressing. Exact selector identities extend the bound to orthogonal multiplexers with shared data. Rare activation preserves the optimal constant of unrestricted FEI. The proofs combine pivotal antichains, spectral reference measures, and product-measure composition.
 \end{abstract}
 \maketitle
 \enlargethispage{3pt}
@@ -207,11 +207,11 @@ O'Donnell, Wright and Zhou \cite{OWZ11} proved FEI for symmetric and fixed-part 
 
 Shalev \cite{Shalev18} studied the read-$k$ DNF question and proved a min-entropy result for a restricted class of such formulas. Arunachalam, Chakraborty, Kouck\'y, Saurabh and de Wolf \cite{ACKSW21} established the min-entropy conjecture for read-$k$ DNF with fixed $k$. Theorem~\ref{thm:readk-intro} bounds the full Shannon entropy and applies more generally to unions and intersections of regular functions. Fourier concentration for small-read DNF was studied by Lecomte and Tan \cite{LT21}; Section~\ref{sec:consequences} records a direct concentration consequence of the entropy bound.
 
-O'Donnell and Tan \cite{ODT13} introduced the product-measure strengthening of FEI used in composition and proved its closure under disjoint substitution. They obtained FEI for read-once formulas over any fixed finite gate basis. Our formula results use their composition principle; the additional input is a bound uniform in the arity of symmetric threshold gates, together with the threshold and regular-gate bounds above.
+O'Donnell and Tan \cite{ODT13} introduced the product-measure strengthening of FEI used in composition and proved its closure under disjoint substitution. They obtained FEI for read-once formulas over any fixed finite gate basis. Our formula results use their composition principle; the additional input is a bound uniform in the arity of symmetric threshold gates, together with the threshold and regular-gate bounds above. Their constant for a gate of arity $k$ is $2^{O(k)}$, and they remark that even verifying a constant independent of the biases for three-input majority is technically cumbersome. Proposition~\ref{comp:fanin3} gives every gate of fan-in at most three the constant $2+4/\ln2$ of AND and OR under every product measure, which is sharp, and Corollary~\ref{comp:fanin3-formulas} carries it to read-once formulas over these gates.
 
 Keller, Mossel and Schlank \cite{KMS12} obtained general entropy bounds involving the coordinate influences; Han \cite{Han25} gives another proof of a bound of this form. Recent results also include the restriction methods of Gonz\'alez, MacManus and Pereyra \cite{GMP26} and Potapov's sharp bound for plateaued functions \cite{Potapov26}. The argument below instead controls a global reference measure on Fourier sets through pivotal antichains.
 
-A complementary geometric case is the author's work on planar percolation \cite{Shmalo26}. It establishes entropy--influence comparison for crossing functions using spatial refinement and arm estimates, and also controls the entropy of pivotal sets. The spectral crossing question was stated by Garban, Pete and Schramm \cite[Section~11]{GPS10}; Kalai \cite[Conjecture~8]{Kalai18} asked for both spectral and pivotal entropy bounds.
+The author's work on planar percolation \cite{Shmalo26} treats a complementary geometric case: it establishes entropy--influence comparison for crossing functions using spatial refinement and arm estimates, and also controls the entropy of pivotal sets. The spectral crossing question was stated by Garban, Pete and Schramm \cite[Section~11]{GPS10}; Kalai \cite[Conjecture~8]{Kalai18} asked for both spectral and pivotal entropy bounds.
 
 \subsection{The argument}
 
@@ -1925,6 +1925,218 @@ For parity write \(\nu_i=2q_i-1\) and \(a_i=\nu_i^2\). Its spectrum is \[
 
 \end{proof}
 
+\subsection{Gates of fan-in three}\label{comp:fanin3-section}
+
+Lemma~\ref{comp:elementary-gates} and Theorem~\ref{bias:strong} cover the gates of fan-in three that are
+symmetric thresholds or parities, the second with the constant \(C_T\). Here every gate of fan-in at most three
+receives the AND/OR constant of Lemma~\ref{comp:elementary-gates}. The proof goes through a second functional.
+
+For \(\varnothing\ne S\) put
+\[
+ U(S)=\sum_{T\supseteq S}P(T),\qquad
+ \mathcal B_\mu(f)=\sum_{\varnothing\ne S}P(S)\ln\frac{U(S)}{P(S)},
+\]
+the summand being \(0\) when \(P(S)=0\). Each summand is nonnegative, since \(U(S)\ge P(S)\). For a single
+coordinate, \(U(\{i\})=\I_i\).
+
+Write \(x_i=2y_i-1\in\{-1,1\}\). For \(S\) of size \(k\) and \(z\) an assignment to the coordinates outside \(S\), let
+\[
+ (D_Sf)(z)=2^{-k}\sum_{x\in\{-1,1\}^S}\Bigl(\prod_{i\in S}x_i\Bigr)f(x,z),
+\]
+so that \(D_{\{i\}}f=d_i\) when \(f=2T-1\). Integrating out one coordinate of \(S\) at a time, as in
+Section~\ref{bias:normalization}, gives
+\[
+ D_Sf=\sigma_S^{-1}\sum_{T\supseteq S}\widehat f_\mu(T)\,\phi_{T\setminus S},
+\]
+and orthonormality of the \(\phi_{T\setminus S}\) under the law of the coordinates outside \(S\) gives
+\begin{equation}\label{comp:eq-derivative}
+ \widehat f_\mu(S)=\sigma_S\,\mathbb E\,D_Sf,\qquad U(S)=\sigma_S^2\,\mathbb E\,(D_Sf)^2,
+\end{equation}
+the expectations being over the coordinates outside \(S\).
+
+\begin{lemma}[Granularity]\label{comp:granularity}
+For every Boolean \(f\) and every product measure,
+\(\mathcal E_\mu(f)\le(2\ln2)\Delta_\mu(f)+2\mathcal B_\mu(f)\).
+\end{lemma}
+\begin{proof}
+Write \(f=1-2g\) with \(g\in\{0,1\}\). For \(k\ge1\) the character sum vanishes, so
+\((D_Sf)(z)=-2^{1-k}\sum_x(\prod_{i\in S}x_i)g(x,z)\) lies in \(2^{1-k}\mathbb Z\); also \(|D_Sf|\le1\).
+Hence \((D_Sf)^2\ge2^{1-k}|D_Sf|\) pointwise, and with \(b_S=|\mathbb E\,D_Sf|\le\mathbb E|D_Sf|\),
+\[
+ \frac{U(S)}{P(S)}=\frac{\mathbb E\,(D_Sf)^2}{b_S^2}\ge\frac{2^{1-k}}{b_S}
+\]
+whenever \(P(S)>0\). By \eqref{comp:eq-derivative}, \(\sigma_S^2/P(S)=b_S^{-2}\), so
+\[
+ \ln\frac{\sigma_S^2}{P(S)}\le2(k-1)\ln2+2\ln\frac{U(S)}{P(S)}.
+\]
+Multiplying by \(P(S)\) and summing over \(S\ne\varnothing\) gives the claim, since by
+Section~\ref{bias:normalization}
+\[
+ \mathcal E_\mu(f)=\sum_{S\ne\varnothing}P(S)\ln\frac{\sigma_S^2}{P(S)},\qquad
+ \sum_{S\ne\varnothing}(|S|-1)P(S)=\Delta_\mu(f).
+\]
+\end{proof}
+
+Equality holds termwise when \(|D_Sf|\) takes only the values \(0\) and \(2^{1-k}\) with one sign, as for AND.
+Consequently a gate with \(\mathcal B_\mu\le2\Delta_\mu\) has
+\(\HH^+_\mu\le(2+4/\ln2)\Delta_\mu\).
+
+\begin{lemma}[Gates of degree two]\label{comp:degree-two}
+If \(h\) has Fourier degree at most two, then \(\mathcal B_\mu(h)\le2\Delta_\mu(h)\) under every product measure.
+\end{lemma}
+\begin{proof}
+For \(|S|=2\), \(U(S)=P(S)\), so these sets contribute nothing. For \(S=\{i\}\), the inequality
+\(u\ln(1/u)\le1-u\) with \(u=P(\{i\})/U(\{i\})\) gives
+\(P(\{i\})\ln(U(\{i\})/P(\{i\}))\le U(\{i\})-P(\{i\})=\sum_{j\ne i}P(\{i,j\})\). Summing over \(i\) counts each pair
+twice, and \(2\sum_{|S|=2}P(S)=2\Delta_\mu(h)\).
+\end{proof}
+
+
+\begin{proposition}[Fan-in three]\label{comp:fanin3}
+Every Boolean gate \(h\) on at most three inputs satisfies, under every product measure,
+\[
+ \HH_\mu^+(h)\le\Bigl(2+\frac4{\ln2}\Bigr)\Delta_\mu(h).
+\]
+The constant is sharp, by Lemma~\ref{comp:elementary-gates}.
+\end{proposition}
+\begin{proof}
+Both sides are unchanged by permuting inputs, negating inputs (which replaces \(q_i\) by \(1-q_i\)) and negating
+the output, so it suffices to treat one gate in each of the fourteen classes of three-input functions under these
+operations. Number a gate by its truth table: bit \(s\) of the number is set when the gate equals \(-1\) at the input
+with \(x_j=-1\) exactly when bit \(j\) of \(s\) is set. Reading \(-1\) as true, the class representatives are
+\(0,1,3,6,7,15,22,23,24,25,27,30,60,105\), and we name a class by its familiar member: \(1\), \(105\) and \(23\) are
+the classes of \(\mathrm{AND}_3\), \(\mathrm{XOR}_3\) and majority.
+\begin{itemize}
+\item \(0\) and \(15\) are a constant and a literal, with \(\Delta_\mu=0=\HH^+_\mu\).
+\item \(1\) and \(105\), the classes of \(\mathrm{AND}_3\) and \(\mathrm{XOR}_3\): Lemma~\ref{comp:elementary-gates}.
+\item \(3,24,27,60\) have degree two, under every product measure since the Fourier degree does not depend on the measure: Lemmas~\ref{comp:degree-two} and \ref{comp:granularity}.
+\item \(6,7,30\) are read-once compositions of two-input gates already covered, namely
+ \(\neg x_3\wedge(x_1\oplus x_2)\), \(\neg x_3\wedge\neg(x_1\wedge x_2)\) and \(x_3\oplus(x_1\vee x_2)\), with
+ \(\neg,\wedge,\vee,\oplus\) the Boolean not, and, or and exclusive or: Corollary~\ref{comp:closure}.
+\item \(23\) (majority), \(22\) and \(25\): \(\mathcal B_\mu\le2\Delta_\mu\) by the computations below, then
+ Lemma~\ref{comp:granularity}.
+\end{itemize}
+
+It remains to prove \(\mathcal B_\mu(h)\le2\Delta_\mu(h)\) for the classes \(23\), \(22\) and \(25\). A Taylor
+bound for \(u\ln(1/u)\) reduces this to the inequality \eqref{comp:eq-reduction} between explicit rational functions
+of \(q_1,q_2,q_3\); for majority we argue by hand, and for the other two classes a substitution turns it into a
+polynomial with positive coefficients. We use
+\(\nu_j=2q_j-1=\mathbb E\,x_j\) and \(\rho_j=1-q_j=\Pr[x_j=-1]\), so that \(\sigma_j^2=1-\nu_j^2=4\rho_j(1-\rho_j)\).
+
+For \(u\in[0,1]\) and \(t=1-u\), with \(0\ln(1/0)=0\),
+\begin{equation}\label{comp:eq-taylor}
+ u\ln\frac1u\le t-\frac{t^2}2-\frac{t^3}6\le t-\frac{t^2}2 .
+\end{equation}
+Indeed \(g(u)=t-t^2/2-t^3/6+u\ln u\) has \(g(1)=g'(1)=0\) and \(g''(u)=(1-u)^2/u\ge0\) on \((0,1]\), and
+\(u=0\) follows by continuity.
+
+Let \(h\) be a gate on three inputs, \(W_2=\sum_{|S|=2}P(S)\) and \(W_3=P(\{1,2,3\})\), so that
+\(\Delta_\mu(h)=W_2+2W_3\). In each case below \(W_3>0\), since \(0<q_j<1\), hence \(U(S)\ge P(\{1,2,3\})=W_3>0\) for every
+\(S\ne\varnothing\). Sets of size three contribute nothing to \(\mathcal B_\mu(h)\). For \(|S|=2\),
+\(U(S)-P(S)=W_3\), and summing \(U(S)-P(S)\) over the six sets of sizes one and two gives
+\(2W_2+6W_3=2\Delta_\mu(h)+2W_3\). Apply \eqref{comp:eq-taylor} to each of these sets with \(u=P(S)/U(S)\), using the
+third-order form on a chosen family \(\mathcal A\) of them and the second-order form on the others. Since
+\(P(S)\ln(U(S)/P(S))=U(S)\,u\ln(1/u)\), the bound \(\mathcal B_\mu(h)\le2\Delta_\mu(h)\) follows from
+\begin{equation}\label{comp:eq-reduction}
+ \sum_{1\le|S|\le2}\frac{(U(S)-P(S))^2}{U(S)}\Bigl(1+\frac{t_S}{3}\mathbf 1[S\in\mathcal A]\Bigr)\ge4W_3,
+ \qquad t_S=1-\frac{P(S)}{U(S)}.
+\end{equation}
+
+\emph{Majority (class \(23\)).} Negating the output changes no \(P(S)\), so we may take \(h=\mathrm{Maj}_3\). Here \(W_3=\sigma_1^2\sigma_2^2\sigma_3^2/4\) and
+\(4\Delta_\mu=\sigma_1^2\sigma_2^2+\sigma_1^2\sigma_3^2+\sigma_2^2\sigma_3^2-\sigma_1^2\sigma_2^2\sigma_3^2\). For
+\(S=\{1,2\}\), \(U(S)=\sigma_1^2\sigma_2^2/4\) and \(P(S)=\sigma_1^2\sigma_2^2\nu_3^2/4\); for \(S=\{1\}\),
+\(U(S)=\sigma_1^2s_1\) and \(P(S)=\sigma_1^2s_1^2\) with \(s_1=(1-\nu_2\nu_3)/2\); the other sets follow by symmetry.
+We bound \(\mathcal B_\mu\) directly. For \(u\in[0,1]\), \(u\ln(1/u)\le(1-u^2)/2\), since the difference
+vanishes at \(u=1\) and its derivative \(\ln u+1-u\) is at most \(0\). At \(u=|\nu_3|\) this gives
+\[
+ P(\{1,2\})\ln\frac{U(\{1,2\})}{P(\{1,2\})}=\frac{\sigma_1^2\sigma_2^2}{4}\,2\nu_3^2\ln\frac1{|\nu_3|}
+ \le\frac{\sigma_1^2\sigma_2^2\sigma_3^2}{4}\,|\nu_3| .
+\]
+From \eqref{comp:eq-taylor} at \(u=s_1\),
+\(P(\{1\})\ln(U(\{1\})/P(\{1\}))=\sigma_1^2s_1^2\ln(1/s_1)\le\sigma_1^2\bigl(s_1(1-s_1)-\tfrac12s_1(1-s_1)^2\bigr)\), and
+\(4s_1(1-s_1)=\sigma_2^2+\sigma_3^2-\sigma_2^2\sigma_3^2\),
+\(8s_1(1-s_1)^2=(1-\nu_2\nu_3)(1+\nu_2\nu_3)^2\). Adding the six bounds, subtracting \(2\Delta_\mu\) and dividing by
+\(\sigma_1^2\sigma_2^2\sigma_3^2/4\), it suffices that
+\[
+ \frac14\sum_{\mathrm{cyc}}\frac{(1-\nu_2\nu_3)(1+\nu_2\nu_3)^2}{\sigma_2^2\sigma_3^2}\ge|\nu_1|+|\nu_2|+|\nu_3|-1 .
+\]
+Put \(a_j=|\nu_j|\). Some pair, say \((1,2)\), has \(\nu_1\nu_2\ge0\). For any pair \(i\ne j\), whatever the sign
+of \(\nu_i\nu_j=\pm a_ia_j\), the numerator \((1-\nu_i\nu_j)(1+\nu_i\nu_j)^2\) is at least
+\((1+a_ia_j)(1-a_ia_j)^2\), while \((1-a_ia_j)^2-\sigma_i^2\sigma_j^2=(a_i-a_j)^2\ge0\); hence
+\((1-\nu_i\nu_j)(1+\nu_i\nu_j)^2/(\sigma_i^2\sigma_j^2)\ge1+a_ia_j\). For the pair \((1,2)\), more precisely,
+\[
+ \frac{(1-a_1a_2)(1+a_1a_2)^2}{\sigma_1^2\sigma_2^2}
+ =\Bigl(1+\frac{a_1^2}{1-a_1^2}+\frac{a_2^2}{1-a_2^2}\Bigr)(1+a_1a_2)\ge(1+a_1^2+a_2^2)(1+a_1a_2).
+\]
+Four times the left side minus four times the right is therefore at least
+\[
+ (a_1^2+a_2^2)(1+a_1a_2)+a_1a_2+(a_1+a_2-4)a_3+7-4a_1-4a_2 ,
+\]
+which decreases in \(a_3\) and at \(a_3=1\) equals
+\((1-a_1)^2+(1-a_2)^2+(1-a_1)(1-a_2)+a_1a_2(a_1^2+a_2^2)\ge0\).
+
+\emph{Exactly one input equal to \(-1\) (class \(22\)).} Take \(\mathcal A=\varnothing\). Here
+\(W_3=36\prod_j\rho_j(1-\rho_j)\); for \(\{i,j,k\}=\{1,2,3\}\), \(W_3/U(\{i,j\})=\Psi(\rho_k)\) with
+\(\Psi(\rho)=9\rho(1-\rho)/(4-3\rho)\), and
+\[
+ \frac{(U(\{1\})-P(\{1\}))^2}{U(\{1\})\,W_3}=\Phi(\rho_2,\rho_3):=
+ \frac{\bigl[(1-\rho_2\rho_3)-(1-2\rho_2-2\rho_3+3\rho_2\rho_3)^2\bigr]^2}
+ {9\rho_2(1-\rho_2)\rho_3(1-\rho_3)(1-\rho_2\rho_3)} .
+\]
+Since \(U(S)-P(S)=W_3\) for \(|S|=2\), dividing \eqref{comp:eq-reduction} by \(W_3\) and grouping the pairs
+symmetrically reduces it to \(\Phi(\rho_2,\rho_3)+\frac12\Psi(\rho_2)+\frac12\Psi(\rho_3)\ge\frac43\) on \((0,1)^2\).
+With \(\rho_2=1/(1+a)\), \(\rho_3=1/(1+b)\), \(a,b>0\),
+\[
+ \Phi+\tfrac12\Psi(\rho_2)+\tfrac12\Psi(\rho_3)-\tfrac43
+ =\frac{8(a^3+b^3)(2ab-1)^2+R_{22}(a,b)}{18ab(a+1)(4a+1)(b+1)(4b+1)(ab+a+b)},
+\]
+where \(R_{22}\) is the polynomial
+\(512a^5b^3+96a^5b^2+640a^4b^4+100a^4b^3+100a^4b^2+512a^3b^5+100a^3b^4+634a^3b^3+355a^3b^2+25a^3b
++96a^2b^5+100a^2b^4+355a^2b^3+28a^2b^2+4a^2b+2a^2+25ab^3+4ab^2+4ab+2b^2\), with positive coefficients.
+
+\emph{Class \(25\).} This gate is \(-1\) exactly at the inputs with \(x_3=-1\), \(x_1=x_2=1\), and with
+\(x_1=x_2=-1\), \(x_3=1\), and at \((1,1,1)\). Write \(\bar\rho_j=1-\rho_j\) and take
+\(\mathcal A=\{\{3\},\{1,3\},\{2,3\}\}\). Here \(W_3=4\prod_j\rho_j\bar\rho_j\). For \(|S|=2\), \(U(S)-P(S)=W_3\) gives
+\(t_S=W_3/U(S)\), so the term of \eqref{comp:eq-reduction} divided by \(W_3\) is \(t_S\), or \(t_S(1+t_S/3)\) on
+\(\mathcal A\); here \(t_{\{1,3\}}=\bar\rho_2\), \(t_{\{2,3\}}=\bar\rho_1\) and
+\(t_{\{1,2\}}=\rho_3\bar\rho_3/(4-3\rho_3)\). For \(S=\{3\}\), \(t_{\{3\}}=1-\rho_1\rho_2\) and the divided term is
+\(T_3=t_{\{3\}}^2(1+t_{\{3\}}/3)/(\bar\rho_1\bar\rho_2)\). For \(S=\{1\}\) it is \(V(\rho_2,\rho_3)\) and for
+\(S=\{2\}\) it is \(V(\rho_1,\rho_3)\), where
+\[
+ V(x,y)=\frac{\bigl[(1-xy)-(1-2x+xy)^2\bigr]^2}{(1-xy)\,x(1-x)\,y(1-y)} .
+\]
+Now put \(\bar\rho_1=1/(1+a)\), \(\bar\rho_2=1/(1+b)\) with \(a,b>0\). Then
+\[
+ T_3-\Bigl(4-\frac43\bar\rho_1-\frac43\bar\rho_2\Bigr)
+ =\frac{3ab(a-b)^2+(a+b)\bigl(3(a-b)^2+a^2+b^2\bigr)+\frac52(a-b)^2+\frac32(a^2+b^2)}{3(1+a)^2(1+b)^2}\ge0 .
+\]
+Since \(2-\frac43\bar\rho_j+\bar\rho_j(1+\frac13\bar\rho_j)=2-\frac13\rho_j\bar\rho_j\), the divided left side of
+\eqref{comp:eq-reduction} is at least \(4\) once
+\(V(\rho_2,\rho_3)+\frac12t_{\{1,2\}}\ge\frac13\rho_2\bar\rho_2\), and the same with \(\rho_1\) in place of \(\rho_2\).
+With \(a\) and \(b\) now given by \(\rho_2=1/(1+a)\), \(\rho_3=1/(1+b)\),
+\[
+ V(\rho_2,\rho_3)+\frac12t_{\{1,2\}}-\frac13\rho_2\bar\rho_2=\frac{R_{25}(a,b)}{6ab(a+1)^2(b+1)(4b+1)(ab+a+b)},
+\]
+where \(R_{25}\) is the polynomial
+\(3a^4b^3+3a^4b^2+384a^3b^5+1048a^3b^4+1023a^3b^3+432a^3b^2+82a^3b+6a^3+384a^2b^5+1240a^2b^4+1319a^2b^3
++547a^2b^2+96a^2b+6a^2+192ab^4+315ab^3+114ab^2+12ab+24b^3+6b^2\), with positive coefficients.
+This completes the proof of Proposition~\ref{comp:fanin3}.
+\end{proof}
+
+\begin{corollary}\label{comp:fanin3-formulas}
+Every read-once formula over gates of fan-in at most three, gates of degree at most two, and AND, OR and parity
+gates of any fan-in, with negations, satisfies \(\HH^+_\mu(f)\le(2+4/\ln2)\Delta_\mu(f)\) under every product
+measure. For formulas of three-input majority gates this replaces \(C_T\) in
+Corollary~\ref{comp:threshold-formulas} by \(2+4/\ln2\).
+\end{corollary}
+\begin{proof}
+Each gate satisfies \(\HH^+_\mu\le(2+4/\ln2)\Delta_\mu\) under every product measure: gates of fan-in at most three
+by Proposition~\ref{comp:fanin3}, gates of degree at most two by Lemmas~\ref{comp:degree-two} and
+\ref{comp:granularity}, and AND, OR and parity gates by Lemma~\ref{comp:elementary-gates}, whose parity constant is
+smaller. Negating an input replaces \(q_i\) by \(1-q_i\) and leaves both sides unchanged. Apply
+Corollary~\ref{comp:closure} from the leaves to the root.
+\end{proof}
+
 \subsection{From FEI+ to full strong entropy}\label{comp:conversion-section}
 
 \begin{lemma}[The empty coefficient and the spectral deficit]\label{comp:empty-atom}
@@ -2368,7 +2580,7 @@ not establish a uniform bound for that term.
 Rare-activation reductions to small-influence functions appear in
 Wan--Wright--Wu~\cite{WWW14} and Shalev~\cite{Shalev18}.
 The following exact calculation records a version that preserves the
-optimal universal constant.
+optimal absolute constant.
 
 Let $g$ be balanced and Boolean, let $A_r$ be the indicator of one point
 on $r\ge1$ fresh control bits, and set
@@ -2497,9 +2709,7 @@ innovation programme (grant agreement No.~101041711), by the Simons
 Foundation as part of the Collaboration on the Mathematical and Scientific
 Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by
 the Israel Science Foundation (grant number 2258/19), and by the Israel
-Science Foundation (ISF Grant 4101/25). Computational resources were
-provided in part by Google Cloud through its education credits program
-(credit 530550103).
+Science Foundation (ISF Grant 4101/25).
 
 This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the details behind the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
 
@@ -2510,12 +2720,14 @@ in the funding declaration above.
 
 \begin{samepage}
 \section*{Declaration of generative AI and AI-assisted technologies}
-The paper comes out of Math Brain, an ongoing project on the use of AI systems for research mathematics. Earlier versions of the rank, bounded-overlap, and biased-threshold arguments were developed in September 2026 with Claude (Anthropic). In October 2026, OpenAI's GPT-6 Astra Pro, working in ChatGPT with collaborating agents, was used to extend the results, improve the constants, reconstruct and check the proofs, search the literature, carry out finite computations, and prepare the manuscript. Separate agents reviewed the rank, bounded-overlap, biased-threshold, joint-witness, selector, and rare-activation arguments. Claude Opus 5.5 (Anthropic) audited the final manuscript, including the proofs, the numerical constants and the finite computations. These checks are not peer review. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+This paper is part of a broader research project on proving open problems with AI systems. The rank, bounded-overlap and biased-threshold arguments were developed with Claude (Anthropic) in September 2026; the results were extended, checked and prepared for publication with OpenAI's GPT-6 Astra Pro, working in ChatGPT with collaborating agents, in October 2026. Claude Opus 5.5 (Anthropic) audited the manuscript and in November 2026 wrote Section~\ref{comp:fanin3-section} and its exact-arithmetic check, which two further Claude Opus 5.5 agents reviewed; all three worked with Claude Fable 5.2 (Anthropic) as advisor. These checks are not peer review; the author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
 \par
 \end{samepage}
 
 \section*{Data availability}
 \url{https://github.com/yspennstate/fourier-entropy-threshold-functions}
+
+The script \texttt{computations/check\_three\_input\_gates.py} in that repository verifies the identities displayed in the proof of Proposition~\ref{comp:fanin3} from the truth tables, in exact rational arithmetic.
 
 The paper is part of the Math Brain project, whose public repository is \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
 
