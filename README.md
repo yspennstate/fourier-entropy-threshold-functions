@@ -1,5 +1,7 @@
 # Fourier entropy of threshold functions and their compositions
 
+Zenodo: [doi:10.5281/zenodo.23329477](https://doi.org/10.5281/zenodo.23329477) (all versions).
+
 Yitzchak Shmalo
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Declarations](DECLARATIONS.md)
